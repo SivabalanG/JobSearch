@@ -1,0 +1,8 @@
+{
+  "name": "JobSearch",
+  "description": "SOLO JOB HUNTER — Your Personal Job Hunting Command Center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

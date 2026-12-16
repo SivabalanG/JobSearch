@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+[data-theme="anime-cyberpunk"] {
+  --sjh-bg: #070b14;
+  --sjh-sidebar: #0a101e;
+  --sjh-surface: #0f172a;
+  --sjh-surface-deep: #090e1a;
+  --sjh-surface-selected: #14223d;
+  --sjh-border: rgba(56, 189, 248, 0.16);
+  --sjh-border-strong: rgba(59, 130, 246, 0.45);
+  --sjh-accent: #2563eb;
+  --sjh-accent-hover: #3b82f6;
+  --sjh-accent-text: #60a5fa;
+  --sjh-accent-2: #22d3ee;
+  --sjh-text: #f1f5f9;
+  --sjh-text-muted: #94a3b8;
+  --sjh-glow-1: rgba(37, 99, 235, 0.22);
+  --sjh-glow-2: rgba(34, 211, 238, 0.14);
+}
+
+[data-theme="hollywood-cinematic"] {
+  --sjh-bg: #080706;
+  --sjh-sidebar: #0f0d0b;
+  --sjh-surface: #171411;
+  --sjh-surface-deep: #0c0a08;
+  --sjh-surface-selected: #241e15;
+  --sjh-border: rgba(212, 175, 55, 0.18);
+  --sjh-border-strong: rgba(212, 175, 55, 0.5);
+  --sjh-accent: #b45309;
+  --sjh-accent-hover: #d97706;
+  --sjh-accent-text: #fbbf24;
+  --sjh-accent-2: #d4af37;
+  --sjh-text: #f8fafc;
+  --sjh-text-muted: #a8a29e;
+  --sjh-glow-1: rgba(212, 175, 55, 0.18);
+  --sjh-glow-2: rgba(180, 83, 9, 0.14);
+}
+
+[data-theme="anime-scifi"] {
+  --sjh-bg: #070817;
+  --sjh-sidebar: #0c0e24;
+  --sjh-surface: #121533;
+  --sjh-surface-deep: #090b1d;
+  --sjh-surface-selected: #1b204d;
+  --sjh-border: rgba(129, 140, 248, 0.2);
+  --sjh-border-strong: rgba(129, 140, 248, 0.55);
+  --sjh-accent: #4f46e5;
+  --sjh-accent-hover: #6366f1;
+  --sjh-accent-text: #a5b4fc;
+  --sjh-accent-2: #38bdf8;
+  --sjh-text: #f1f5f9;
+  --sjh-text-muted: #94a3b8;
+  --sjh-glow-1: rgba(79, 70, 229, 0.22);
+  --sjh-glow-2: rgba(56, 189, 248, 0.16);
+}
+
+[data-theme="minimal-dark"] {
+  --sjh-bg: #090c12;
+  --sjh-sidebar: #0d1119;
+  --sjh-surface: #111827;
+  --sjh-surface-deep: #0b1120;
+  --sjh-surface-selected: #182235;
+  --sjh-border: rgba(148, 163, 184, 0.16);
+  --sjh-border-strong: rgba(59, 130, 246, 0.5);
+  --sjh-accent: #2563eb;
+  --sjh-accent-hover: #3b82f6;
+  --sjh-accent-text: #60a5fa;
+  --sjh-accent-2: #38bdf8;
+  --sjh-text: #f1f5f9;
+  --sjh-text-muted: #94a3b8;
+  --sjh-glow-1: rgba(59, 130, 246, 0.08);
+  --sjh-glow-2: rgba(148, 163, 184, 0.06);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--sjh-bg);
+    color: var(--sjh-text);
+    transition: background-color 220ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.sjh-shell {
+  background-color: var(--sjh-bg);
+  color: var(--sjh-text);
+}
+
+.sjh-sidebar {
+  background-color: var(--sjh-sidebar);
+  border-color: var(--sjh-border);
+}
+
+.sjh-header {
+  background-color: color-mix(in srgb, var(--sjh-sidebar) 86%, transparent);
+  border-color: var(--sjh-border);
+  backdrop-filter: blur(12px);
+}
+
+.sjh-card {
+  background-color: var(--sjh-surface);
+  border-color: var(--sjh-border);
+  box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+.sjh-card-deep {
+  background-color: var(--sjh-surface-deep);
+  border-color: var(--sjh-border);
+}
+
+.sjh-btn-primary {
+  background-color: var(--sjh-accent);
+  color: #ffffff;
+  box-shadow: 0 6px 20px -8px var(--sjh-glow-1);
+}
+
+.sjh-btn-primary:hover:not(:disabled) {
+  background-color: var(--sjh-accent-hover);
+}
+
+.sjh-accent-text {
+  color: var(--sjh-accent-text);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion preference (OS or explicit Settings toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Subtle dark scrollbars for dense panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sjh-surface-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273449;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4f6e;
+}
